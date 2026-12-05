@@ -1,0 +1,21 @@
+id,type,question,declined,latency_s,cited,correct,source_accuracy
+1,direct,What are the three main types of machine learning?,False,0.0023,01_machine_learning_basics.txt p.1,True,1.0
+2,direct,"What train, validation and test split do the notes give as a common choice?",False,0.0017,01_machine_learning_basics.txt p.1; 01_machine_learning_basics.txt p.3; 02_transformers_and_llms.txt p.4,True,1.0
+3,direct,What is overfitting?,False,0.0015,01_machine_learning_basics.txt p.2; 01_machine_learning_basics.txt p.3,True,1.0
+4,direct,How is recall defined?,False,0.0013,01_machine_learning_basics.txt p.3,True,1.0
+5,direct,What does the learning rate control in gradient descent?,False,0.0017,01_machine_learning_basics.txt p.4,True,1.0
+6,direct,In which paper and year was the transformer architecture introduced?,False,0.0013,02_transformers_and_llms.txt p.1,True,1.0
+7,direct,What does a tokenizer split text into?,False,0.0016,02_transformers_and_llms.txt p.3; 03_rag_and_evaluation.txt p.4,True,1.0
+8,direct,What does a low temperature do to the output of an LLM?,False,0.0015,02_transformers_and_llms.txt p.4,True,1.0
+9,direct,What chunk size is commonly used in a RAG ingestion pipeline?,False,0.0015,03_rag_and_evaluation.txt p.2,True,1.0
+10,direct,What should the prompt template tell the model to say when the context lacks the answer?,False,0.0016,03_rag_and_evaluation.txt p.3,True,1.0
+11,multi,"Why do LLMs hallucinate, and how does RAG reduce it?",False,0.0033,01_machine_learning_basics.txt p.2; 02_transformers_and_llms.txt p.4; 03_rag_and_evaluation.txt p.1,False,1.0
+12,multi,"Which techniques reduce overfitting, and how does k-fold cross-validation help detect it?",False,0.0032,01_machine_learning_basics.txt p.2; 01_machine_learning_basics.txt p.3,False,1.0
+13,multi,How does the context window limit relate to splitting documents into chunks?,False,0.0016,02_transformers_and_llms.txt p.3; 03_rag_and_evaluation.txt p.2,True,1.0
+14,multi,"How are attention weights computed in self-attention, and how does RAG rank chunks at query time?",False,0.0033,02_transformers_and_llms.txt p.1; 02_transformers_and_llms.txt p.2; 03_rag_and_evaluation.txt p.2; 03_rag_and_evaluation.txt p.3,False,1.0
+15,multi,"Why keep a test set of unseen data, and what should the RAG assistant test set include?",False,0.0033,01_machine_learning_basics.txt p.1; 01_machine_learning_basics.txt p.2; 03_rag_and_evaluation.txt p.4,True,1.0
+16,absent,What is the exact parameter count of GPT-4?,True,0.0007,-,True,n/a
+17,absent,Which vector database does the course recommend for production deployment?,True,0.0006,-,True,n/a
+18,absent,What batch size is recommended when fine-tuning BERT?,True,0.0006,-,True,n/a
+19,absent,How do I deploy this assistant on AWS Lambda?,True,0.0006,-,True,n/a
+20,absent,What is the capital of Australia?,True,0.0005,-,True,n/a
