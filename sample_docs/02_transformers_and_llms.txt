@@ -1,0 +1,20 @@
+Transformers and Large Language Models - Course Notes
+Unit 2 of the Applied AI course
+
+--- Page 1 ---
+The transformer architecture
+The transformer architecture was introduced in 2017 in the paper "Attention Is All You Need". It replaces recurrence with self-attention, so every token in a sequence can be processed in parallel instead of one step at a time. This made training on very large datasets practical and is the foundation of modern large language models (LLMs).
+
+--- Page 2 ---
+Self-attention
+In self-attention every token produces a query vector, a key vector, and a value vector. The attention weights are computed by taking the dot product of the queries with the keys, dividing by the square root of the key dimension, and applying a softmax. The output for each token is the weighted sum of the value vectors. Multi-head attention runs several attention operations in parallel so the model can look at different relationships at the same time. Because attention has no built-in notion of order, positional encodings are added to the token embeddings to inject word order.
+
+--- Page 3 ---
+Tokenization, embeddings and the context window
+A tokenizer splits text into subword tokens, and byte-pair encoding (BPE) is a popular method for building the subword vocabulary. An embedding maps each token to a dense vector of numbers that captures its meaning. The context window is the maximum number of tokens a model can read at once. Text that does not fit in the context window must be truncated or summarised before it is sent to the model, which is why long documents are split into smaller pieces.
+
+--- Page 4 ---
+Training and decoding
+LLMs are pretrained on a very large text corpus using next-token prediction. After pretraining, instruction fine-tuning teaches the model to follow instructions, and reinforcement learning from human feedback (RLHF) aligns its answers with human preferences. When generating text, the temperature setting controls randomness. A low temperature such as 0.2 makes the output nearly deterministic, while a high temperature produces more diverse text. Top-p sampling restricts the choice to the smallest set of tokens whose probabilities add up to p.
+
+Hallucination is when a model produces fluent but unsupported or false statements. It happens because the model predicts plausible text rather than looking up verified facts, so it can sound confident even when it is wrong.

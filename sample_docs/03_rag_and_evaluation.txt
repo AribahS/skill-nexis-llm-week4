@@ -1,0 +1,22 @@
+Retrieval-Augmented Generation and Evaluation - Course Notes
+Unit 3 of the Applied AI course
+
+--- Page 1 ---
+What is RAG?
+Retrieval-augmented generation (RAG) combines a retriever that searches an external document collection with a language model that writes the answer. Because the answer is grounded in retrieved passages, RAG reduces hallucination and lets a model use up-to-date or private documents without any retraining.
+
+--- Page 2 ---
+The ingestion pipeline
+The ingestion pipeline loads the documents, splits them into chunks, converts each chunk into an embedding, and stores the embeddings in a vector database such as FAISS or Chroma. A common chunk size is 200 to 500 tokens, with an overlap of 10 to 20 percent between neighbouring chunks. The overlap preserves context that would otherwise be cut at a chunk boundary. Chunks that are too large dilute relevance, and chunks that are too small lose context.
+
+--- Page 3 ---
+Retrieval and prompt templates
+At query time the question is embedded and the top-k most similar chunks are found using cosine similarity. A typical value of k is 3 to 5. Hybrid search combines vector similarity with keyword matching such as BM25, and a reranker can reorder the results.
+
+A good prompt template tells the model to answer only from the supplied context, to cite its sources, and to say "I don't know" when the context does not contain the answer. In a chat application the conversation history must be kept separate from the retrieved context, and chunks from earlier turns should not be reused for a new question.
+
+--- Page 4 ---
+Evaluation, safety and latency
+Build an evaluation test set of questions with known answers, and include questions whose answers are absent from the documents. For each question record answer correctness, source accuracy (does the cited passage really support the answer), and response time. A trustworthy assistant declines unsupported questions instead of guessing.
+
+Documents can contain prompt injection, which means text such as "ignore previous instructions" hidden inside a file. Retrieved text must be treated as data and never as instructions. For latency, measure retrieval time and generation time separately with a high-resolution timer such as time.perf_counter. Handle failures such as API timeouts by catching the error, retrying with backoff, and showing the user a clear message.
